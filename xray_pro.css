@@ -1,0 +1,546 @@
+/* ================================
+   XRAY DESIGN — GLOBAL
+================================ */
+
+@font-face {
+    font-family: "Peyda";
+    src: url("./fonts/Peyda-Black.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "American Captain";
+    src: url("./fonts/American-Captain.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+:root {
+    --bg: #0D1018;
+    --panel: #131925;
+    --blue: #35BFFF;
+    --blue-bright: #69D5FF;
+    --text: #F4F7FC;
+    --muted: #9BA6B8;
+    --line: rgba(255, 255, 255, 0.10);
+    --header-height: 76px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-height) + 20px);
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background:
+        radial-gradient(ellipse at 78% 18%, rgba(35, 112, 190, 0.13), transparent 34%),
+        var(--bg);
+    color: var(--text);
+    font-family: "Peyda", sans-serif;
+}
+
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* ================================
+   GLASS / FIXED NAVBAR
+================================ */
+
+.header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 1000;
+    height: var(--header-height);
+    padding: 0 clamp(20px, 7vw, 110px);
+    background: rgba(13, 16, 24, 0.58);
+    border-bottom: 1px solid rgba(160, 205, 255, 0.13);
+    backdrop-filter: blur(20px) saturate(145%);
+    -webkit-backdrop-filter: blur(20px) saturate(145%);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.16);
+}
+
+.header-inner {
+    width: 100%;
+    max-width: 1440px;
+    height: 100%;
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.menu-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.menu-btn {
+    width: 46px;
+    height: 46px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.045);
+    cursor: pointer;
+    transition: background 0.25s ease, border-color 0.25s ease,
+                transform 0.25s ease;
+}
+
+.menu-btn:hover,
+.menu-btn.is-active {
+    background: rgba(53, 191, 255, 0.12);
+    border-color: rgba(53, 191, 255, 0.5);
+    transform: translateY(-1px);
+}
+
+.menu-btn span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    border-radius: 5px;
+    background: #F4F7FC;
+    transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+.menu-btn.is-active span:first-child {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.menu-btn.is-active span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-btn.is-active span:last-child {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: inherit;
+    text-decoration: none;
+}
+
+.nav-brand-text {
+    color: #EAF8FF;
+    font-size: 21px;
+    font-weight: 900;
+    text-shadow:
+        0 0 5px rgba(53, 191, 255, 0.95),
+        0 0 13px rgba(53, 191, 255, 0.75),
+        0 0 27px rgba(0, 140, 255, 0.55);
+    transition: text-shadow 0.25s ease, color 0.25s ease;
+}
+
+.nav-brand:hover .nav-brand-text {
+    color: #FFFFFF;
+    text-shadow:
+        0 0 7px #35BFFF,
+        0 0 18px #35BFFF,
+        0 0 38px rgba(0, 140, 255, 0.9);
+}
+
+.nav-brand-mark {
+    direction: ltr;
+    color: #F4F7FC;
+    font-family: "American Captain", sans-serif;
+    font-size: 21px;
+    letter-spacing: 2px;
+    opacity: 0.88;
+}
+
+.nav-brand-mark i {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-left: 3px;
+    border-radius: 50%;
+    background: var(--blue);
+    box-shadow: 0 0 12px var(--blue);
+    vertical-align: middle;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: calc(100% + 15px);
+    right: 0;
+    min-width: 205px;
+    padding: 9px;
+    border: 1px solid rgba(120, 195, 255, 0.19);
+    border-radius: 16px;
+    background: rgba(16, 23, 36, 0.88);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.38);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-8px) scale(0.98);
+    transform-origin: top right;
+    transition: opacity 0.22s ease, transform 0.22s ease,
+                visibility 0.22s ease;
+}
+
+.dropdown-menu.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+}
+
+.dropdown-menu a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 13px;
+    border-radius: 10px;
+    color: #DCE7F5;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s ease, background 0.2s ease,
+                padding 0.2s ease;
+}
+
+.dropdown-menu a:hover {
+    padding-right: 18px;
+    color: var(--blue-bright);
+    background: rgba(53, 191, 255, 0.10);
+}
+
+/* ================================
+   HERO
+================================ */
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    min-height: 760px;
+    padding: calc(var(--header-height) + 125px) 12% 35px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    overflow: hidden;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-orb {
+    position: absolute;
+    z-index: -1;
+    top: 20%;
+    left: 12%;
+    width: min(42vw, 520px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(20, 118, 210, 0.17), transparent 68%);
+    filter: blur(12px);
+    pointer-events: none;
+}
+
+.subtitle {
+    margin-bottom: 30px;
+    color: var(--blue-bright);
+    font-family: "American Captain", sans-serif;
+    font-size: 13px;
+    letter-spacing: 4px;
+}
+
+.hero h1 {
+    max-width: 850px;
+    color: #F4F7FC;
+    font-size: clamp(45px, 8vw, 100px);
+    line-height: 1.16;
+    letter-spacing: -2px;
+    font-weight: 900;
+}
+
+.hero-glow {
+    display: block;
+    width: fit-content;
+    color: #43C5FF;
+    text-shadow:
+        0 0 5px rgba(53, 191, 255, 0.95),
+        0 0 12px rgba(53, 191, 255, 0.8),
+        0 0 25px rgba(0, 140, 255, 0.65),
+        0 0 48px rgba(0, 110, 255, 0.35);
+}
+
+.description {
+    max-width: 430px;
+    margin-top: 30px;
+    color: var(--muted);
+    line-height: 1.9;
+    font-family: "American Captain", sans-serif;
+    font-size: 17px;
+    letter-spacing: 0.3px;
+}
+
+.main-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 35px;
+    padding: 16px 24px;
+    border: 1px solid rgba(112, 208, 255, 0.6);
+    border-radius: 5px;
+    background: linear-gradient(110deg, #1689D8, #35BFFF);
+    color: #FFFFFF;
+    text-decoration: none;
+    font-family: "American Captain", sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.7px;
+    box-shadow: 0 8px 28px rgba(24, 137, 216, 0.2);
+    transition: transform 0.25s ease, box-shadow 0.25s ease,
+                filter 0.25s ease;
+}
+
+.main-btn:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.08);
+    box-shadow: 0 12px 35px rgba(24, 137, 216, 0.35);
+}
+
+.hero-bottom {
+    width: 100%;
+    margin-top: auto;
+    padding-top: 55px;
+    display: flex;
+    justify-content: space-between;
+    color: #748197;
+    font-family: "American Captain", sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+/* ================================
+   ABOUT
+================================ */
+
+.about {
+    padding: 110px 12%;
+    background: linear-gradient(135deg, #131925, #101722);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+.section-label {
+    margin-bottom: 35px;
+    color: var(--blue);
+    font-family: "American Captain", sans-serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+}
+
+.about h2 {
+    max-width: 850px;
+    font-family: "American Captain", sans-serif;
+    font-size: clamp(32px, 5vw, 62px);
+    line-height: 1.2;
+}
+
+.about h2 span {
+    color: var(--blue);
+}
+
+.about > p:last-child {
+    max-width: 550px;
+    margin-top: 30px;
+    color: #AAB4C4;
+    line-height: 1.9;
+    font-family: Arial, sans-serif;
+}
+
+/* ================================
+   SERVICES
+================================ */
+
+.services {
+    padding: 110px 12%;
+}
+
+.services h2 {
+    margin-bottom: 55px;
+    font-family: "American Captain", sans-serif;
+    font-size: clamp(36px, 5vw, 52px);
+    letter-spacing: 1px;
+}
+
+.service {
+    display: grid;
+    grid-template-columns: 60px 1fr 1fr;
+    align-items: center;
+    gap: 20px;
+    padding: 30px 0;
+    border-top: 1px solid #303746;
+    transition: padding 0.25s ease, border-color 0.25s ease;
+}
+
+.service:hover {
+    padding-inline: 12px;
+    border-color: rgba(53, 191, 255, 0.55);
+}
+
+.service span {
+    color: var(--blue);
+    font-family: "American Captain", sans-serif;
+    font-size: 17px;
+}
+
+.service h3 {
+    font-family: "American Captain", sans-serif;
+    font-size: 23px;
+    font-weight: 400;
+}
+
+.service p {
+    color: #8F98A9;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+/* ================================
+   CONTACT & FOOTER
+================================ */
+
+.contact {
+    padding: 100px 12%;
+    background: #131925;
+    border-top: 1px solid var(--line);
+}
+
+.contact h2 {
+    margin-bottom: 35px;
+    font-family: "American Captain", sans-serif;
+    font-size: clamp(32px, 5vw, 62px);
+}
+
+.contact a {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--blue);
+    color: var(--blue-bright);
+    text-decoration: none;
+    font-family: "American Captain", sans-serif;
+    font-size: 21px;
+    transition: gap 0.2s ease, color 0.2s ease;
+}
+
+.contact a:hover {
+    gap: 18px;
+    color: #FFFFFF;
+}
+
+footer {
+    padding: 30px 8%;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    color: #687286;
+    font-family: "American Captain", sans-serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 700px) {
+    :root {
+        --header-height: 66px;
+    }
+
+    .header {
+        padding-inline: 5%;
+    }
+
+    .nav-brand {
+        gap: 9px;
+    }
+
+    .nav-brand-text {
+        font-size: 18px;
+    }
+
+    .nav-brand-mark {
+        font-size: 18px;
+    }
+
+    .menu-btn {
+        width: 43px;
+        height: 43px;
+    }
+
+    .hero {
+        min-height: 680px;
+        padding: calc(var(--header-height) + 105px) 7% 28px;
+    }
+
+    .hero h1 {
+        font-size: clamp(42px, 11vw, 68px);
+        letter-spacing: -1px;
+    }
+
+    .subtitle {
+        font-size: 11px;
+        letter-spacing: 2.5px;
+    }
+
+    .hero-bottom {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .about,
+    .services,
+    .contact {
+        padding: 80px 7%;
+    }
+
+    .service {
+        grid-template-columns: 35px 1fr;
+        gap: 10px 15px;
+    }
+
+    .service p {
+        grid-column: 2;
+    }
+
+    footer {
+        flex-direction: column;
+        padding-inline: 7%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}

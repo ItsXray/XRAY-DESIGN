@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0D1018">
+    <title>XRAY DESIGN | Creative Studio</title>
+    <link rel="stylesheet" href="xray_pro.css">
+</head>
+
+<body>
+    <!-- FIXED GLASS HEADER -->
+    <header class="header">
+        <div class="header-inner">
+            <div class="menu-container">
+                <button class="menu-btn" type="button"
+                        aria-label="باز کردن منو"
+                        aria-expanded="false"
+                        aria-controls="myMenu"
+                        onclick="toggleMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <nav class="dropdown-menu" id="myMenu" aria-label="منوی اصلی">
+                    <a href="#about" onclick="closeMenu()">درباره ما</a>
+                    <a href="#services" onclick="closeMenu()">سرویس‌ها</a>
+                    <a href="#contact" onclick="closeMenu()">ارتباط با ما</a>
+                </nav>
+            </div>
+
+            <a class="nav-brand" href="#home" aria-label="XRAY DESIGN">
+                <span class="nav-brand-mark">XRAY</span>
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <p class="subtitle">INDEPENDENT DESIGNING STUDIO</p>
+
+                <h1>
+                    آنـــچــه کـــه
+                    <span class="hero-glow">نمـیـــشــود</span>
+                    دید را ببین
+                </h1>
+
+                <p class="description">
+                    See What's Unseen... Graphic Design
+                </p>
+
+                <a href="#services" class="main-btn">
+                    EXPLORE OUR WORK <span aria-hidden="true">↗</span>
+                </a>
+            </div>
+
+            <div class="hero-bottom">
+                <p>DESIGN WITH PURPOSE.</p>
+                <p>EST. 2026</p>
+            </div>
+            <div class="hero-orb" aria-hidden="true"></div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="about" id="about">
+            <p class="section-label">01 / ABOUT US</p>
+            <h2>
+                WE DON'T JUST DESIGN.
+                WE CREATE <span>IDENTITIES.</span>
+            </h2>
+            <p>
+                XRAY DESIGN is a creative studio focused on
+                graphic design, visual storytelling and
+                digital experiences.
+            </p>
+        </section>
+
+        <!-- SERVICES -->
+        <section class="services" id="services">
+            <p class="section-label">02 / WHAT WE DO</p>
+            <h2>OUR SERVICES</h2>
+
+            <div class="service-list">
+                <article class="service">
+                    <span>01</span>
+                    <h3>Graphic Design</h3>
+                    <p>Visual identities and creative artwork.</p>
+                </article>
+
+                <article class="service">
+                    <span>02</span>
+                    <h3>Video Editing</h3>
+                    <p>Professional video editing and storytelling.</p>
+                </article>
+
+                <article class="service">
+                    <span>03</span>
+                    <h3>Digital Design</h3>
+                    <p>Modern digital experiences and interfaces.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section class="contact" id="contact">
+            <p class="section-label">03 / GET IN TOUCH</p>
+            <h2>HAVE A PROJECT IN MIND?</h2>
+            <a href="mailto:hello@xraydesign.com">
+                LET'S TALK <span aria-hidden="true">↗</span>
+            </a>
+        </section>
+    </main>
+
+    <footer>
+        <p>XRAY DESIGN™. ALL RIGHTS RESERVED.</p>
+        <p>DESIGNED WITH PURPOSE.</p>
+    </footer>
+
+    <script>
+        const menu = document.getElementById("myMenu");
+        const menuButton = document.querySelector(".menu-btn");
+
+        function toggleMenu() {
+            const isOpen = menu.classList.toggle("active");
+            menuButton.classList.toggle("is-active", isOpen);
+            menuButton.setAttribute("aria-expanded", String(isOpen));
+        }
+
+        function closeMenu() {
+            menu.classList.remove("active");
+            menuButton.classList.remove("is-active");
+            menuButton.setAttribute("aria-expanded", "false");
+        }
+
+        document.addEventListener("click", (event) => {
+            if (!event.target.closest(".menu-container")) closeMenu();
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") closeMenu();
+        });
+    </script>
+</body>
+</html>
